@@ -3,9 +3,9 @@
 ## [1.2.0] - 2026-12-06
 
 - Renamed to **Profit-Alchemy** (previously *Alquimia Rentable* / *Alquimia Ganancias*). Saved data can be moved with `scripts/migrate-saved-variables.ps1`.
-- Interface in English (default), Spanish (Spain) and Spanish (Latin America), switchable live from the minimap button menu, with flags and translator credits. Translations live in `Languages/`.
+- Interface in English (default), Spanish (Spain) and Spanish (Latin America), switchable live from the minimap button menu, with flags. Translations live in `Languages/`.
 - New logo, used as the addon icon, on the minimap button and in the windows.
-- Minimap button: left-click opens the purchase and sales log, right-click opens a menu (catalog, log, language, hide). Default position moved to 155° so it no longer sits under other addons' buttons at 200°.
+- Minimap button: left-click opens the purchase and sales log, right-click opens a menu (log, language). Default position moved to 155° so it no longer sits under other addons' buttons at 200°.
 - Purchase and sales log for alchemy items: auction purchases, postings, auction sales (collected from the mail) and vendor purchases and sales, with filters and totals.
 - Removed the Craft and Sell buttons.
 - Packaging: `.pkgmeta`, GitHub release workflow and `scripts/build.ps1`.

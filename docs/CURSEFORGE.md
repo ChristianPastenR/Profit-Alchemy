@@ -28,7 +28,7 @@ Text ready to paste when creating the project. Upload `logo.png` as the project 
 2. At the auction house, open the **Alchemy** tab and press **Scan auctions**.
 3. Click a recipe, set the number of crafts and press **Buy materials**.
 
-Minimap button: left-click for the log, right-click for the menu (catalog, log, language).
+Minimap button: left-click for the log, right-click for the menu (log, language).
 
 ### Credits
 

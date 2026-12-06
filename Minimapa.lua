@@ -1,8 +1,8 @@
 local _, addon = ...
 local L = addon.L
 
--- Botón clásico del minimapa. Clic izquierdo: registro. Clic derecho: menú con el catálogo, el
--- registro, el idioma (bandera, nombre y traductor) y ocultar el botón.
+-- Botón clásico del minimapa. Clic izquierdo: registro. Clic derecho: menú con el registro y el
+-- idioma (bandera y nombre).
 -- 155° queda libre: varios addons de Forever usan 200° (GearQuest, OpenMap, UndermineRealsTracker),
 -- y un botón encima de otro hace que el clic llegue al de arriba.
 local defaultAngle = 155
@@ -110,34 +110,23 @@ function addon.ToggleMinimapButton()
         or L["Profit-Alchemy: botón del minimapa visible."])
 end
 
--- Texto de un idioma en el menú: bandera, nombre y traductor.
+-- Texto de un idioma en el menú: bandera y nombre.
 local function languageText(language)
-    local text = ("|T%s:12:24|t  %s"):format(language.flag, language.name)
-    if language.translator then text = text .. ("  |cff8a93a0· %s|r"):format(language.translator) end
-    return text
+    return ("|T%s:12:24|t  %s"):format(language.flag, language.name)
 end
 
 local function buildMenu(_, root)
     root:CreateTitle("Profit-Alchemy")
-    root:CreateButton(L["Catálogo de recetas"], function() addon.Toggle() end)
     root:CreateButton(L["Registro de compras y ventas"], function() if addon.ToggleLog then addon.ToggleLog() end end)
     root:CreateDivider()
     root:CreateTitle(L["Idioma"])
     for _, language in ipairs(addon.Languages()) do
-        local option = root:CreateRadio(languageText(language), function(code) return addon.Language() == code end,
+        root:CreateRadio(languageText(language), function(code) return addon.Language() == code end,
             function(code)
                 addon.SetLanguage(code)
                 print((L["Profit-Alchemy: idioma cambiado a %s."]):format(language.name))
             end, language.code)
-        if option and option.SetTooltip and language.translator then
-            option:SetTooltip(function(tooltip)
-                tooltip:AddLine(language.name, 1, 0.82, 0)
-                tooltip:AddLine((L["Traducción: %s"]):format(language.translator), 1, 1, 1)
-            end)
-        end
     end
-    root:CreateDivider()
-    root:CreateButton(L["Ocultar botón del minimapa"], function() addon.ToggleMinimapButton() end)
 end
 
 -- Menú del botón (también con /alqui idioma). Si el botón está oculto, el menú sale junto al cursor.
@@ -153,7 +142,7 @@ local function showTooltip(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:AddLine("Profit-Alchemy", 1, 0.82, 0)
     GameTooltip:AddLine(L["Clic: registro de compras y ventas."], 1, 1, 1, true)
-    GameTooltip:AddLine(L["Clic derecho: catálogo, registro, idioma y opciones."], 1, 1, 1, true)
+    GameTooltip:AddLine(L["Clic derecho: registro e idioma."], 1, 1, 1, true)
     GameTooltip:AddLine(L["Arrastrar: mover el botón."], 1, 1, 1)
     local current
     for _, language in ipairs(addon.Languages()) do

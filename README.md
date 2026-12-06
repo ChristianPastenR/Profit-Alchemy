@@ -20,7 +20,7 @@ World of Warcraft addon for **WoW Forever** (interface 16001) that shows which a
 2. At the auction house, click the **Alchemy** tab and press **Scan auctions**.
 3. Click a recipe to open the shopping panel, set the number of crafts and press **Buy materials**. WoW requires one click per purchase, so the button becomes **Continue (2/3)** between materials.
 
-Minimap button: left-click opens the log; right-click opens the menu with the catalog, the log, the language and an option to hide the button. Drag it to move it.
+Minimap button: left-click opens the log; right-click opens a menu with the log and the language. Drag it to move it.
 
 Commands: `/alqui` or `/profitalchemy` opens the catalog; `/alqui registro` opens the log; `/alqui idioma` opens the language menu; `/alqui boton` hides or shows the minimap button.
 
@@ -57,7 +57,7 @@ Then `/reload` in game (restart WoW if the `.toc` changed).
 
 ## Credits
 
-Created by ChristianPastenR. Developed with the help of **Claude** (Anthropic), using Kiro. English and Spanish translations by Claude.
+Created by ChristianPastenR. Developed with the help of **Claude** (Anthropic), using Kiro.
 
 License: [MIT](LICENSE).
 
@@ -73,7 +73,7 @@ Addon de World of Warcraft para **WoW Forever** (interfaz 16001) que muestra qu�
 - **Registro de compras y ventas** de objetos de alquimia, en la subasta y con comerciantes, con lo gastado, lo ingresado y el balance.
 - **Idiomas:** inglés (por defecto), español de España y español latino, desde el menú del botón del minimapa.
 
-Botón del minimapa: clic izquierdo abre el registro; clic derecho abre el menú (catálogo, registro, idioma y ocultar el botón).
+Botón del minimapa: clic izquierdo abre el registro; clic derecho abre el menú (registro e idioma).
 
 Para compilar e instalar en el juego: `powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Install`. Para traducir a otro idioma, sigue [Languages/README.md](Languages/README.md).
 

@@ -2,7 +2,7 @@ local _, addon = ...
 
 -- English. Each line translates a Spanish key (left) used by the code. Keep the placeholders
 -- (%s, %d, %%), the colour codes (|c........ and |r) and any leading or trailing spaces.
-addon.RegisterLanguage("enUS", { name = "English", translator = "Claude (Anthropic)" }, {
+addon.RegisterLanguage("enUS", { name = "English" }, {
     -- Catálogo
     ["Objeto %d"] = "Item %d",
     ["Receta "] = "Recipe ",
@@ -231,14 +231,11 @@ addon.RegisterLanguage("enUS", { name = "English", translator = "Claude (Anthrop
     ["%d movimientos"] = "%d entries",
 
     -- Botón del minimapa
-    ["Catálogo de recetas"] = "Recipe catalog",
     ["Registro de compras y ventas"] = "Purchase and sales log",
     ["Idioma"] = "Language",
     ["Profit-Alchemy: idioma cambiado a %s."] = "Profit-Alchemy: language changed to %s.",
-    ["Traducción: %s"] = "Translation: %s",
-    ["Ocultar botón del minimapa"] = "Hide minimap button",
     ["Clic: registro de compras y ventas."] = "Click: purchase and sales log.",
-    ["Clic derecho: catálogo, registro, idioma y opciones."] = "Right-click: catalog, log, language and options.",
+    ["Clic derecho: registro e idioma."] = "Right-click: log and language.",
     ["Arrastrar: mover el botón."] = "Drag: move the button.",
     ["Profit-Alchemy: botón del minimapa oculto. Escribe /alqui boton para mostrarlo."] = "Profit-Alchemy: minimap button hidden. Type /alqui boton to show it.",
     ["Profit-Alchemy: botón del minimapa visible."] = "Profit-Alchemy: minimap button shown.",

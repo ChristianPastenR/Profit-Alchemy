@@ -2,7 +2,7 @@ local addonName, addon = ...
 
 -- Idiomas de la interfaz.
 -- El código usa el texto en español latino como clave: L["Comprar materiales"]. Cada idioma vive en
--- su carpeta Languages\<código>\ con un Strings.lua (las traducciones y quién las hizo) y un
+-- su carpeta Languages\<código>\ con un Strings.lua (el nombre del idioma y las traducciones) y un
 -- flag.tga (la bandera del menú). Ver Languages\README.md para añadir uno nuevo.
 -- Si falta una traducción se muestra la clave. El idioma elegido se guarda en ProfitAlchemyDB.language.
 local defaultLanguage = "enUS"
@@ -24,13 +24,12 @@ function addon.RegisterLanguage(code, info, strings)
     languages[code] = {
         code = code,
         name = info.name or code,
-        translator = info.translator,
         flag = ("Interface\\AddOns\\%s\\Languages\\%s\\flag"):format(addonName, code),
         strings = strings or {},
     }
 end
 
--- Idiomas registrados en el orden del .toc: { code, name, translator, flag }.
+-- Idiomas registrados en el orden del .toc: { code, name, flag }.
 function addon.Languages()
     local list = {}
     for _, code in ipairs(order) do list[#list + 1] = languages[code] end

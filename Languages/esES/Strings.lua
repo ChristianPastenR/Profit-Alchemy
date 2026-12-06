@@ -2,7 +2,7 @@ local _, addon = ...
 
 -- Español de España. Los textos base del addon son un español neutro (las claves); aquí solo van los
 -- que cambian en España. Lo que no aparece se muestra como en la clave.
-addon.RegisterLanguage("esES", { name = "Español (España)", translator = "Claude (Anthropic)" }, {
+addon.RegisterLanguage("esES", { name = "Español (España)" }, {
     ["Cerraste la casa de subastas."] = "Has cerrado la casa de subastas.",
     ["El juego rechazó el inicio del escaneo."] = "El juego ha rechazado el inicio del escaneo.",
     ["Listo: compraste %d materiales por %s. Llegan por correo."] = "Listo: has comprado %d materiales por %s. Llegan por correo.",
