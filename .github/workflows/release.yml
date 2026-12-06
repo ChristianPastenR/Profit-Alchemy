@@ -1,0 +1,32 @@
+# Builds the addon zip when a version tag is pushed (for example: git tag v1.2.0 && git push --tags),
+# attaches it to a GitHub release and, once the CurseForge project exists, uploads it there too.
+#
+# One-time setup for CurseForge:
+#   1. Create the project on CurseForge and add "## X-Curse-Project-ID: <id>" to Profit-Alchemy.toc.
+#   2. Create an API token at https://legacy.curseforge.com/account/api-tokens
+#   3. Add it to the GitHub repository as the secret CF_API_KEY (Settings > Secrets and variables > Actions).
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+      - "[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package and release
+        uses: BigWigsMods/packager@v2

@@ -1,0 +1,26 @@
+## Interface: 16001
+## Title: Profit-Alchemy
+## Notes: Shows which alchemy recipes are profitable at the auction house and buys the missing materials.
+## Notes-esES: Muestra qué recetas de alquimia dan ganancia en la casa de subastas y compra los materiales que faltan.
+## Notes-esMX: Muestra qué recetas de alquimia dan ganancia en la casa de subastas y compra los materiales que faltan.
+## Author: ChristianPastenR
+## Version: @project-version@
+## IconTexture: Interface\AddOns\Profit-Alchemy\Media\logo
+## Category-enUS: Professions
+## Category-esES: Profesiones
+## Category-esMX: Profesiones
+## X-License: MIT
+## OptionalDeps: Auctionator
+## SavedVariablesPerCharacter: ProfitAlchemyRecipes, ProfitAlchemyDB
+
+Locales.lua
+Languages\enUS\Strings.lua
+Languages\esES\Strings.lua
+Languages\esMX\Strings.lua
+Recetas.lua
+Subastas.lua
+Principal.lua
+Compras.lua
+Registro.lua
+Pestana.lua
+Minimapa.lua

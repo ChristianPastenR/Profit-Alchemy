@@ -1,0 +1,7 @@
+* text=auto
+*.lua text
+*.toc text
+*.md text
+*.ps1 text eol=crlf
+*.png binary
+*.tga binary

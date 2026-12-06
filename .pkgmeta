@@ -1,0 +1,15 @@
+# BigWigs packager (used by the GitHub workflow) – https://github.com/BigWigsMods/packager
+package-as: Profit-Alchemy
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - README.md
+  - CHANGELOG.md
+  - logo.png
+  - docs
+  - scripts
+  - dist
+  - Languages/README.md
