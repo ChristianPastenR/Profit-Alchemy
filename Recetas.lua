@@ -416,8 +416,10 @@ events:SetScript("OnEvent", function(_, event, recipeID, recipeLevel, baseRecipe
     if professionOpen and not capturedThisOpen and not refreshing then
         refreshing = true
         C_Timer.After(0.1, function()
-            RefreshRecipes()
+            -- Un error no debe dejar `refreshing` activo y bloquear las capturas siguientes.
+            local ok, problem = pcall(RefreshRecipes)
             refreshing = false
+            if not ok then geterrorhandler()(problem) end
         end)
     end
 end)

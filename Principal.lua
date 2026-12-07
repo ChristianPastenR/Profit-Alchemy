@@ -425,7 +425,7 @@ local function showTooltip(widget)
         GameTooltip:AddLine(L["Sin fórmula comercial identificada."], 0.7, 0.75, 0.8)
     end
     if row.net then
-        GameTooltip:AddDoubleLine("Venta neta", money(row.net), 1, 1, 1, 1, 1, 1)
+        GameTooltip:AddDoubleLine(L["Venta neta"], money(row.net), 1, 1, 1, 1, 1, 1)
     end
     if margin(row) then
         GameTooltip:AddDoubleLine(L["Rentabilidad sobre los materiales"], (L["%d %%"]):format(math.floor(margin(row) * 100 + 0.5)),
@@ -707,7 +707,8 @@ scanButton:SetScript("OnClick", function()
     if scanRun then
         scanRun = nil
         addon.CancelScan()
-        if liveScan then stopScan(L["Escaneo detenido."]) end
+        -- CancelScan ya dejó «Escaneo cancelado.»; aquí se muestra el mensaje del botón.
+        stopScan(L["Escaneo detenido."])
         return
     end
 
@@ -860,10 +861,6 @@ SlashCmdList.PROFITALCHEMY = function(message)
     end
     if command == "idioma" or command == "language" or command == "lang" then
         if addon.ShowMinimapMenu then addon.ShowMinimapMenu() end
-        return
-    end
-    if command == "__unused__" then
-        if addon.ToggleLog then addon.ToggleLog() end
         return
     end
     if addon.Toggle then addon.Toggle() end

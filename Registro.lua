@@ -122,7 +122,9 @@ if C_AuctionHouse then
         notePost(location, duration, quantity, unitPrice, true)
     end)
     hook(C_AuctionHouse, "PostItem", function(location, duration, quantity, _, buyout)
-        notePost(location, duration, quantity, buyout, false)
+        -- PostItem recibe el precio de compra directa del lote completo.
+        local unitPrice = buyout and quantity and quantity > 0 and buyout / quantity or buyout
+        notePost(location, duration, quantity, unitPrice, false)
     end)
 end
 

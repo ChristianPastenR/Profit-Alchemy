@@ -194,6 +194,7 @@ addon.RegisterLanguage("enUS", { name = "English" }, {
     ["el precio ya no está disponible"] = "the price is no longer available",
     ["solo quedan ofertas tuyas"] = "only your own listings are left",
     ["la compra falló"] = "the purchase failed",
+    ["error desconocido"] = "unknown error",
     ["la subasta rechazó el lote"] = "the auction house rejected the listing",
 
     -- Registro

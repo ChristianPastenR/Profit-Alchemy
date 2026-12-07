@@ -238,7 +238,7 @@ local function stepDone(success, note)
     if run.index > #run.steps then return finishRun() end
     local nextStep = run.steps[run.index]
     setMessage((success and (L["Comprado %s. "]):format(stepLabel(step)) or (L["No se compró %s: %s. "]):format(
-        itemName(step.itemID), note or "error")) .. (L["Pulsa «Continuar» para %s."]):format(stepLabel(nextStep)))
+        itemName(step.itemID), note or L["error desconocido"])) .. (L["Pulsa «Continuar» para %s."]):format(stepLabel(nextStep)))
 end
 
 local function cancelRun(message)
